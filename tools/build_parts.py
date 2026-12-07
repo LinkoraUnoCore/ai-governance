@@ -26,7 +26,7 @@ PARTS = {
     "DESIGN_RULES": ([17], False),
     "CONTEXT_RULES": ([18], True),  # плюс подраздел 6.1
     "SPECIFICATION_RULES": ([19], False),
-    "GOVERNANCE_RULES": ([20, 21, 22], False),
+    "GOVERNANCE_RULES": ([20, 21, 22, 23, 24], False),
 }
 
 
@@ -50,9 +50,10 @@ def main():
         start = next(i for i in h2 if lines[i].startswith(f"## {n}. "))
         later = [i for i in h2 if i > start]
         body = lines[start:(later[0] if later else len(lines))]
-        if n == 22:  # блок источников лежит внутри §22 как подзаголовок
-            cut = next(k for k, l in enumerate(body) if l.startswith("### Официальные источники"))
-            body = body[:cut]
+        # блок источников лежит внутри последнего раздела как подзаголовок
+        cut = [k for k, l in enumerate(body) if l.startswith("### Официальные источники")]
+        if cut:
+            body = body[:cut[0]]
         return "\n".join(body).rstrip() + "\n"
 
     def block(start_prefix, end_prefix):
@@ -80,8 +81,8 @@ def main():
     files["MANIFEST.sha256"] = manifest
 
     covered = sorted(n for nums, _ in PARTS.values() for n in nums)
-    if covered != list(range(3, 23)):
-        sys.exit(f"Разделы 3–22 должны входить в части ровно по одному разу: {covered}")
+    if covered != list(range(3, 25)):
+        sys.exit(f"Разделы 3–24 должны входить в части ровно по одному разу: {covered}")
 
     diff = []
     for name, content in files.items():
