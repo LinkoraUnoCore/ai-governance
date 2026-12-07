@@ -1,0 +1,48 @@
+{
+  "regulation_version": "2.4",
+  "project": "unocore",
+  "generated_at": "2026-12-08T11:42:10+02:00",
+  "valid_for_seconds": 900,
+  "window": {
+    "start": "2026-12-08T01:00:00+02:00",
+    "end": "2026-12-09T01:00:00+02:00",
+    "windows_left_in_week": 6
+  },
+  "week_resets_at": "2026-12-14T01:00:00+02:00",
+  "measurement": {
+    "source": "statusline.rate_limits.seven_day.used_percentage",
+    "age_seconds": 40,
+    "reliable": true
+  },
+  "ultra": {
+    "state": "run",
+    "daily_allowance_pp": 14.3,
+    "account_spent_pp": 6.1,
+    "manual_spent_pp": 0.9,
+    "holdback_pp": 1.0,
+    "distributable_pp": 12.4,
+    "project_guarantee_pp": 7.4,
+    "project_ceiling_pp": 12.4,
+    "project_spent_pp": 4.2,
+    "project_committed_pp": 1.5,
+    "project_available_pp": 1.7,
+    "offline_allowance_pp": 6.9
+  },
+  "fable": {
+    "state": "run",
+    "week_used_pp": 12.4,
+    "daily_budget_pp": 5.9,
+    "project_guarantee_pp": 3.6,
+    "project_ceiling_pp": 5.9,
+    "project_spent_pp": 2.0,
+    "project_available_pp": 1.6
+  },
+  "api": {
+    "state": "allowed_cases_only",
+    "workspace": "unocore",
+    "week_planned_usd": 31.28,
+    "week_spent_usd": 0.0,
+    "month_remaining_usd": 136.0,
+    "allowed_cases": ["p0", "fable_critical_path_when_budget_exhausted", "batch_text_checks"]
+  }
+}
