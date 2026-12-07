@@ -1,5 +1,5 @@
 {
-  "regulation_version": "3.6",
+  "regulation_version": "4.0",
   "project": "unocore",
   "generated_at": "2026-12-08T11:42:10+02:00",
   "valid_for_seconds": 900,
@@ -19,7 +19,8 @@
     "week_counter_pct": 35.5,
     "day_base_pct": 26.0,
     "day_spent_pp": 9.5,
-    "stop_new_at_pp": 12.0,
+    "dev_threshold_b_pp": 12.0,
+    "week_reserve_pp": 10.0,
     "ceiling_pp": 15.0,
     "daily_allowance_pp": 15.0
   },
