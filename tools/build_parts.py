@@ -92,6 +92,15 @@ def main():
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(content)
 
+    ver_path = os.path.join(ROOT, "VERSION")
+    file_version = open(ver_path, encoding="utf-8").read().strip() if os.path.exists(ver_path) else None
+    if file_version != version:
+        if check:
+            sys.exit(f"VERSION ({file_version}) не совпадает с версией {reg_name} ({version})")
+        with open(ver_path, "w", encoding="utf-8") as f:
+            f.write(version + "\n")
+        diff.append("../VERSION")
+
     if check:
         if diff:
             sys.exit("Рабочие части расходятся с полной редакцией: " + ", ".join(sorted(diff)))
