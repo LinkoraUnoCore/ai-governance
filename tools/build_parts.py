@@ -8,7 +8,6 @@
 Рабочие части вырезаются дословно. CORE_RULES.md ведётся вручную и в нарезке не участвует,
 но входит в MANIFEST.sha256.
 """
-import glob
 import hashlib
 import os
 import re
@@ -32,10 +31,9 @@ PARTS = {
 
 def main():
     check = "--check" in sys.argv[1:]
-    found = sorted(glob.glob(os.path.join(ROOT, "DEVELOPMENT_RULES_v*.md")))
-    if len(found) != 1:
-        sys.exit(f"Ожидается ровно одна полная редакция, найдено: {len(found)}")
-    reg_path = found[0]
+    reg_path = os.path.join(ROOT, "REGULATION.md")
+    if not os.path.exists(reg_path):
+        sys.exit("Не найдена полная редакция REGULATION.md")
     reg_name = os.path.basename(reg_path)
     lines = open(reg_path, encoding="utf-8").read().split("\n")
 
