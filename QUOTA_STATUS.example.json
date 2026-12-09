@@ -1,5 +1,5 @@
 {
-  "regulation_version": "4.0",
+  "regulation_version": "4.3",
   "project": "unocore",
   "generated_at": "2026-12-08T11:42:10+02:00",
   "valid_for_seconds": 900,
@@ -26,8 +26,11 @@
   },
   "fable": {
     "state": "run",
+    "scale": "fable_own_0_100",
+    "week_used_fable_pct": 24.8,
     "week_used_pp": 12.4,
-    "daily_budget_pp": 5.9,
+    "daily_budget_fable_pct": 12.5,
+    "daily_budget_pp": 6.25,
     "project_spent_pp": 2.0,
     "project_available_pp": 1.6
   },
