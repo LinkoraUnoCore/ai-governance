@@ -1,5 +1,5 @@
 {
-  "regulation_version": "4.3",
+  "regulation_version": "4.4",
   "project": "unocore",
   "generated_at": "2026-12-08T11:42:10+02:00",
   "valid_for_seconds": 900,
@@ -41,9 +41,11 @@
     "credit_remaining_usd": 190.0,
     "p0_reserve_usd": 30.0,
     "p0_reserve_released": false,
-    "day_cap_usd": 8.9,
     "project_share": 0.8,
-    "project_day_cap_usd": 7.1,
-    "project_day_spent_usd": 0.0
+    "models": [
+      "fable"
+    ],
+    "project_month_limit_usd": 136.0,
+    "project_month_spent_usd": 12.0
   }
 }
